@@ -1,0 +1,418 @@
+:root {
+  /* Dimple Contacts palette — cool clinical blue, distinct from Dimple
+     Color's warm cream/mauve planner */
+  --dc-blue: #1c7ee8;
+  --dc-blue-dark: #0f5fc0;
+  --dc-blue-tint: #eef6fe;
+  --dc-blue-tint-2: #dcedfc;
+  --dc-navy: #0b2545;
+  --dc-ink: #1a2b3c;
+  --dc-muted: #6b7c8f;
+  --dc-white: #ffffff;
+  --dc-border: #e3ecf5;
+
+  --dc-red: #d1483f;
+  --dc-red-tint: #fbeae8;
+  --dc-amber: #b8791a;
+  --dc-amber-tint: #fdf1e0;
+  --dc-green: #1c8a5e;
+  --dc-green-tint: #e6f5ee;
+
+  --dc-font-display: 'Fraunces', Georgia, serif;
+  --dc-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --dc-radius-sm: 8px;
+  --dc-radius-md: 14px;
+  --dc-radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--dc-blue-tint);
+  color: var(--dc-ink);
+  font-family: var(--dc-font-body);
+}
+
+.dc-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+
+.dc-topbar {
+  background: var(--dc-blue);
+  color: white;
+  font-size: 13px;
+  text-align: center;
+  padding: 6px 0;
+  letter-spacing: 0.02em;
+}
+
+.dc-header {
+  background: var(--dc-white);
+  border-bottom: 1px solid var(--dc-border);
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dc-wordmark {
+  font-family: var(--dc-font-display);
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--dc-blue);
+  letter-spacing: -0.02em;
+}
+
+.dc-wordmark span {
+  color: var(--dc-navy);
+  font-family: var(--dc-font-body);
+  font-weight: 600;
+  font-size: 13px;
+  margin-left: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: var(--dc-muted);
+}
+
+.dc-warehouse-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.dc-tab {
+  border: 1px solid var(--dc-border);
+  background: var(--dc-white);
+  color: var(--dc-navy);
+  padding: 8px 20px;
+  border-radius: var(--dc-radius-pill);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dc-tab.active {
+  background: var(--dc-blue);
+  border-color: var(--dc-blue);
+  color: white;
+}
+
+.dc-tab:hover:not(.active) {
+  border-color: var(--dc-blue);
+}
+
+/* ---------- Layout ---------- */
+
+.dc-main {
+  flex: 1;
+  padding: 28px 32px 60px;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------- KPI cards ---------- */
+
+.dc-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.dc-kpi-card {
+  background: var(--dc-white);
+  border: 1px solid var(--dc-border);
+  border-radius: var(--dc-radius-md);
+  padding: 18px 20px;
+}
+
+.dc-kpi-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dc-muted);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.dc-kpi-value {
+  font-family: var(--dc-font-display);
+  font-size: 30px;
+  color: var(--dc-navy);
+}
+
+.dc-kpi-value.alert {
+  color: var(--dc-red);
+}
+
+/* ---------- Section headings ---------- */
+
+.dc-section-title {
+  font-family: var(--dc-font-display);
+  font-size: 20px;
+  color: var(--dc-navy);
+  margin: 0 0 14px;
+}
+
+/* ---------- Table ---------- */
+
+.dc-table-card {
+  background: var(--dc-white);
+  border: 1px solid var(--dc-border);
+  border-radius: var(--dc-radius-md);
+  margin-bottom: 28px;
+}
+
+.dc-table-card table {
+  border-radius: var(--dc-radius-md);
+  overflow: hidden;
+}
+
+.dc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.dc-table th {
+  text-align: left;
+  background: var(--dc-blue-tint);
+  color: var(--dc-navy);
+  font-weight: 600;
+  padding: 10px 14px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--dc-border);
+  white-space: nowrap;
+}
+
+.dc-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--dc-border);
+  color: var(--dc-ink);
+  white-space: nowrap;
+}
+
+.dc-table tr:last-child td {
+  border-bottom: none;
+}
+
+.dc-table tr:hover td {
+  background: var(--dc-blue-tint);
+}
+
+.dc-sku-power {
+  font-weight: 600;
+  color: var(--dc-navy);
+}
+
+.dc-pack-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--dc-radius-pill);
+  background: var(--dc-blue-tint-2);
+  color: var(--dc-blue-dark);
+}
+
+/* ---------- Days-of-cover ring (signature element) ---------- */
+
+.dc-ring-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dc-ring-value {
+  font-weight: 600;
+  color: var(--dc-navy);
+}
+
+/* ---------- Status badges ---------- */
+
+.dc-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--dc-radius-pill);
+}
+
+.dc-badge.ok {
+  background: var(--dc-green-tint);
+  color: var(--dc-green);
+}
+
+.dc-badge.order {
+  background: var(--dc-red-tint);
+  color: var(--dc-red);
+}
+
+.dc-badge.warn {
+  background: var(--dc-amber-tint);
+  color: var(--dc-amber);
+}
+
+/* ---------- Config panel ---------- */
+
+.dc-config-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.dc-field {
+  background: var(--dc-white);
+  border: 1px solid var(--dc-border);
+  border-radius: var(--dc-radius-md);
+  padding: 14px 16px;
+}
+
+.dc-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dc-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.dc-field input {
+  width: 100%;
+  border: 1px solid var(--dc-border);
+  border-radius: var(--dc-radius-sm);
+  padding: 8px 10px;
+  font-size: 15px;
+  font-family: var(--dc-font-body);
+  color: var(--dc-navy);
+}
+
+.dc-field input:focus {
+  outline: 2px solid var(--dc-blue);
+  outline-offset: 1px;
+}
+
+.dc-btn {
+  background: var(--dc-blue);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: var(--dc-radius-pill);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.dc-btn:hover {
+  background: var(--dc-blue-dark);
+}
+
+.dc-btn:focus-visible {
+  outline: 2px solid var(--dc-navy);
+  outline-offset: 2px;
+}
+
+.dc-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.dc-search {
+  border: 1px solid var(--dc-border);
+  border-radius: var(--dc-radius-pill);
+  padding: 8px 16px;
+  font-size: 13px;
+  width: 220px;
+  font-family: var(--dc-font-body);
+}
+
+.dc-search:focus {
+  outline: 2px solid var(--dc-blue);
+  outline-offset: 1px;
+}
+
+.dc-empty {
+  padding: 40px;
+  text-align: center;
+  color: var(--dc-muted);
+}
+
+/* ---------- Tooltip ---------- */
+
+.dc-tooltip-anchor {
+  cursor: help;
+  border-bottom: 1px dotted var(--dc-muted);
+}
+
+.dc-tooltip-bubble-fixed {
+  position: fixed;
+  transform: translateX(-50%);
+  background: var(--dc-navy);
+  color: white;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 8px 12px;
+  border-radius: 8px;
+  white-space: normal;
+  width: 220px;
+  text-align: left;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* ---------- Horizontally scrollable table ---------- */
+
+.dc-table-scroll {
+  overflow-x: auto;
+}
+
+/* ---------- Sortable table headers ---------- */
+
+.dc-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.dc-table th.sortable:hover {
+  color: var(--dc-blue);
+}
+
+.dc-sort-arrow {
+  margin-left: 4px;
+  opacity: 0.6;
+}
+
+/* ---------- Inline table input (Place Order) ---------- */
+
+.dc-inline-input {
+  width: 64px;
+  border: 1px solid var(--dc-border);
+  border-radius: var(--dc-radius-sm);
+  padding: 5px 8px;
+  font-size: 13px;
+  font-family: var(--dc-font-body);
+  color: var(--dc-navy);
+}
+
+.dc-inline-input:focus {
+  outline: 2px solid var(--dc-blue);
+  outline-offset: 1px;
+}
